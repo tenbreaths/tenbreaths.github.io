@@ -30,10 +30,11 @@
 
     body {
       margin: 0;
+      overflow-x: hidden;
       background-color: var(--canvas);
       color: var(--charcoal);
       font-family: Roboto, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
@@ -51,6 +52,10 @@
       color: var(--smoky-blue);
     }
 
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
     /* Top Navigation Bar */
     .navbar {
       position: sticky;
@@ -62,7 +67,7 @@
     }
 
     .nav-container {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -87,7 +92,8 @@
       border-radius: 6px;
       color: var(--charcoal);
       font-size: 1.25rem;
-      padding: 0.3rem 0.65rem;
+      min-width: 44px;
+      min-height: 44px;
       cursor: pointer;
     }
 
@@ -116,7 +122,7 @@
     .nav-cta {
       background-color: var(--goldenrod);
       color: var(--white) !important;
-      padding: 0.55rem 1rem;
+      padding: 0.6rem 1.1rem;
       border-radius: 6px;
       font-weight: 500;
       text-decoration: none !important;
@@ -126,46 +132,228 @@
       background-color: #B48332;
     }
 
-    /* Main Content */
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--goldenrod);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color 0.2s ease;
     }
 
-    .hero {
-      padding: 1.5rem 0 2rem;
-      max-width: 720px;
+    .btn:hover {
+      background-color: #B48332;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--canvas);
+      color: var(--canvas);
+      text-decoration: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      min-height: 44px;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(250, 248, 245, 0.15);
+    }
+
+    /* Full-bleed Squarespace-style Bands */
+    .band {
+      width: 100%;
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .band-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .band-alabaster {
+      background-color: var(--canvas);
+      color: var(--charcoal);
+    }
+
+    .band-fog {
+      background-color: var(--fog);
+      color: var(--charcoal);
+    }
+
+    /* Parallax Image Bands */
+    .parallax-band {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--canvas);
+      padding: clamp(4.5rem, 11vw, 8rem) 1.5rem;
+    }
+
+    .parallax-hero {
+      min-height: 76vh;
+      background-image: url('images/pomelli_photoshoot_image_16_9_1220.png');
+    }
+
+    .parallax-divider {
+      min-height: 48vh;
+      background-image: url('images/pomelli_photoshoot_image_16_9_1222.png');
+    }
+
+    .parallax-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(35, 48, 54, 0.50),
+        rgba(35, 48, 54, 0.58)
+      );
+    }
+
+    .parallax-content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
     }
 
     .eyebrow {
       font-size: 0.8rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--slate-blue);
-      margin-bottom: 0.5rem;
+      color: var(--honey-gold);
+      margin-bottom: 0.75rem;
       font-weight: 500;
     }
 
-    .hero h1 {
-      font-size: 2rem;
-      color: var(--charcoal);
+    .parallax-content h1 {
+      color: var(--canvas);
+      font-size: clamp(2rem, 4.8vw, 3.15rem);
+      margin-bottom: 1rem;
+    }
+
+    .parallax-content h2 {
+      color: var(--canvas);
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
       margin-bottom: 0.75rem;
     }
 
-    .hero p {
-      margin: 0 0 1.25rem;
-      font-size: 1.05rem;
+    .parallax-content p {
+      color: var(--canvas);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      margin: 0 auto 1.75rem;
+      max-width: 600px;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* Split Section (Video + Three Pillars) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--mist-blue);
+      background: var(--fog);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
+    .pillars-list {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar h3 {
+      margin-bottom: 0.3rem;
+      font-size: 1.2rem;
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    /* Editorial Feature Cards (Photos) */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .editorial-card {
+      background: var(--canvas);
+      border: 1px solid var(--mist-blue);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editorial-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .editorial-card-body h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.35rem;
+    }
+
+    .editorial-card-body p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Schedule Embed Cards */
     .card {
       background: var(--fog);
       border: 1px solid var(--mist-blue);
       border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      margin-bottom: 2.25rem;
     }
 
     .card-header {
@@ -179,27 +367,14 @@
 
     .card-header h2 {
       margin: 0;
-      font-size: 1.45rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: var(--goldenrod);
-      color: var(--white);
-      text-decoration: none;
-      padding: 0.65rem 1.15rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .btn:hover {
-      background-color: #B48332;
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
     }
 
     iframe {
       width: 100%;
-      min-height: 820px;
+      height: 75vh;
+      min-height: 560px;
+      max-height: 900px;
       border: 0;
       background: var(--white);
       border-radius: 6px;
@@ -209,12 +384,12 @@
     .footer {
       background-color: var(--smoky-blue);
       color: var(--canvas);
-      padding: 2.5rem 1.25rem 1.5rem;
+      padding: 3rem 1.25rem 1.75rem;
       margin-top: auto;
     }
 
     .footer-container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -240,7 +415,7 @@
     }
 
     .footer-links li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
 
     .footer-links a {
@@ -255,7 +430,7 @@
     }
 
     .footer-bottom {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 2rem auto 0;
       padding-top: 1rem;
       border-top: 1px solid var(--slate-blue);
@@ -267,10 +442,24 @@
       gap: 0.5rem;
     }
 
-    /* Mobile Responsive Styles */
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
     @media (max-width: 820px) {
       .nav-toggle {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .nav-links {
@@ -286,21 +475,43 @@
         display: flex;
       }
 
+      .nav-links a {
+        padding: 0.55rem 0;
+        width: 100%;
+      }
+
       .nav-cta {
         width: 100%;
         text-align: center;
       }
 
-      .hero h1 {
-        font-size: 1.65rem;
+      .parallax-band {
+        background-attachment: scroll;
       }
 
-      .card {
-        padding: 1rem;
+      .parallax-hero {
+        min-height: 62vh;
       }
 
-      iframe {
-        min-height: 700px;
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .card-header .btn,
+      .hero-actions .btn,
+      .hero-actions .btn-outline {
+        width: 100%;
+        text-align: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
       }
     }
   </style>
@@ -319,7 +530,7 @@
         <li><a href="https://docs.google.com/document/d/1h6aBDeZDwIeTOHZcrKh4chzaApQNDQwQbN6v03XFSl8/edit?tab=t.0" target="_blank" rel="noopener">Class Descriptions</a></li>
         <li><a href="#workshops">Workshops</a></li>
         <li><a href="#classes">Studio Schedule</a></li>
-        <li><a href="https://tenbreathsstudio.eo.page/7sw95" target="_blank" rel="noopener">Sunday Newsletter</a></li>
+        <li><a href="https://tenbreaths.eo.page/7sw95" target="_blank" rel="noopener">Sunday Newsletter</a></li>
         <li><a href="mailto:yoga@sylviacarignan.com">Contact Sylvia</a></li>
         <li>
           <a class="nav-cta" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
@@ -330,42 +541,121 @@
     </nav>
   </header>
 
-  <!-- Main Content -->
   <main>
-    <section class="hero">
-      <div class="eyebrow">In-Person in Maryland (8 Mats) &middot; Live Online</div>
-      <h1>Deep Rest, Mindful Presence, and Self-Discovery</h1>
-      <p>View upcoming workshops and classes below, or use the buttons to open either schedule directly in StudioBookings.</p>
+    <!-- Full-Bleed Parallax Hero -->
+    <section class="parallax-band parallax-hero">
+      <div class="parallax-content reveal">
+        <div class="eyebrow">In-Person in Maryland (8 Mats) &middot; Live Online</div>
+        <h1>Deep Rest, Mindful Presence, and Self-Discovery</h1>
+        <p>Supportive restorative yoga, breathwork, and reflective stillness in a calm, small-group setting guided by Sylvia Carignan.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#workshops">View Workshops</a>
+          <a class="btn-outline" href="#classes">Class Schedule</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Workshops Schedule Embed -->
-    <section class="card" id="workshops">
-      <div class="card-header">
-        <h2>Workshops Schedule</h2>
-        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
-          Open Workshops Directly
-        </a>
+    <!-- Video + Three Pillars Split Band -->
+    <section class="band band-alabaster">
+      <div class="band-inner split-grid reveal">
+        <div class="video-frame">
+          <video autoplay muted loop playsinline poster="images/pomelli_photoshoot_image_16_9_1222.png">
+            <source src="images/video_1.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <h2>A Quiet Place to Pause</h2>
+          <p>In-person sessions are capped at 8 mats with provided bolsters, blankets, cork blocks, and straps. Every posture is offered as an invitation so you can rest without strain or rushing.</p>
+          <div class="pillars-list">
+            <div class="pillar">
+              <h3>Deep Rest</h3>
+              <p>Restorative yoga, guided meditation, intentional silence, and yoga nidra.</p>
+            </div>
+            <div class="pillar">
+              <h3>Mindful Presence</h3>
+              <p>Reconnecting body and mind, bringing awareness to the senses, and building grounded connection.</p>
+            </div>
+            <div class="pillar">
+              <h3>Self-Discovery</h3>
+              <p>Taking time to reflect, uncovering creative potential, and exploring what fits best with curiosity.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <iframe
-        src="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops"
-        title="Ten Breaths Studio Workshops Schedule"
-        loading="lazy">
-      </iframe>
     </section>
 
-    <!-- Class Schedule Embed -->
-    <section class="card" id="classes">
-      <div class="card-header">
-        <h2>Class Schedule</h2>
-        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
-          Open Class Calendar Directly
-        </a>
+    <!-- Mid-Page Parallax Divider -->
+    <section class="parallax-band parallax-divider">
+      <div class="parallax-content reveal">
+        <h2>Upcoming Workshops &amp; Schedule</h2>
+        <p>Browse upcoming dates below or open the StudioBookings calendar directly to reserve one of 8 mats.</p>
       </div>
-      <iframe
-        src="https://studiobookingonline.com/tenbreathsstudio/calendar"
-        title="Ten Breaths Studio Class Schedule"
-        loading="lazy">
-      </iframe>
+    </section>
+
+    <!-- Schedule Embeds Band -->
+    <section class="band band-alabaster">
+      <div class="band-inner">
+        <!-- Workshops Schedule Embed -->
+        <section class="card reveal" id="workshops">
+          <div class="card-header">
+            <h2>Workshops Schedule</h2>
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+              Open Workshops Directly
+            </a>
+          </div>
+          <iframe
+            src="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops"
+            title="Ten Breaths Studio Workshops Schedule"
+            loading="lazy">
+          </iframe>
+        </section>
+
+        <!-- Class Schedule Embed -->
+        <section class="card reveal" id="classes">
+          <div class="card-header">
+            <h2>Class Schedule</h2>
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+              Open Class Calendar Directly
+            </a>
+          </div>
+          <iframe
+            src="https://studiobookingonline.com/tenbreathsstudio/calendar"
+            title="Ten Breaths Studio Class Schedule"
+            loading="lazy">
+          </iframe>
+        </section>
+      </div>
+    </section>
+
+    <!-- Editorial Feature Band (Online & Newsletter) -->
+    <section class="band band-fog">
+      <div class="band-inner editorial-grid reveal">
+        <article class="editorial-card">
+          <img src="images/pomelli_photoshoot_image_16_9_1222(1).png" alt="Headphones resting against an olive bolster next to a mug and rolled yoga mat" loading="lazy" />
+          <div class="editorial-card-body">
+            <div>
+              <h3>Practice From Your Space</h3>
+              <p>Join live online workshops using everyday cushions, folded blankets, and towels when you cannot make it to the studio in person.</p>
+            </div>
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+              Browse Online Dates
+            </a>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <img src="images/pomelli_photoshoot_image_16_9_1222(2).png" alt="Ceramic yoga figurine on a wooden shelf beside a candle, plant, and stack of books" loading="lazy" />
+          <div class="editorial-card-body">
+            <div>
+              <h3>Sunday Newsletter</h3>
+              <p>Receive quiet reflections, practical breathwork prompts, and early notice when new 8-mat workshops open for registration.</p>
+            </div>
+            <a class="btn" href="https://tenbreaths.eo.page/7sw95" target="_blank" rel="noopener">
+              Subscribe to Emails
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -388,7 +678,7 @@
       <div>
         <h3>Connect &amp; Policies</h3>
         <ul class="footer-links">
-          <li><a href="https://tenbreathsstudio.eo.page/7sw95" target="_blank" rel="noopener">Subscribe to Emails</a></li>
+          <li><a href="https://tenbreaths.eo.page/7sw95" target="_blank" rel="noopener">Subscribe to Emails</a></li>
           <li><a href="mailto:yoga@sylviacarignan.com">Contact Sylvia</a></li>
           <li><a href="https://docs.google.com/document/d/1ZKM8jdftZ9E2OSTzq1YPJ5-0cFI_Gjv-LiRUPqbx6AY/edit?usp=sharing" target="_blank" rel="noopener">Terms and Conditions</a></li>
           <li><a href="https://docs.google.com/document/d/1L4EYgyXxRVjXDU4XrFiQwr-_kO324q-Sz0KaIDwuKe8/edit?usp=sharing" target="_blank" rel="noopener">Privacy Policy</a></li>
@@ -396,28 +686,51 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Ten Breaths LLC. All rights reserved.</span>
+      <span>&copy; 2026 Ten Breaths Studio. All rights reserved.</span>
       <span>Frederick, Maryland</span>
     </div>
   </footer>
 
-  <!-- Mobile Menu Toggle Script -->
+  <!-- Interactive Scripts: Mobile Menu & Scroll Reveal -->
   <script>
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
-    navToggle.addEventListener('click', () => {
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close mobile menu when a link is tapped
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
     });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // Gentle Scroll-Reveal Fade-Ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
 </body>
