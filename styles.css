@@ -425,7 +425,7 @@ iframe {
 }
 
 .brand-wordmark-logo {
-  max-width: 240px;
+  max-width: 120px;
   width: 100%;
   height: auto;
   display: inline-block;
@@ -493,16 +493,43 @@ iframe {
   gap: 0.5rem;
 }
 
-/* Scroll Reveal Animation */
+/* Scroll Reveal Animation (Softer Upward Glide + Staggered Delays) */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.reveal .pillar,
+.reveal .editorial-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible .pillar,
+.reveal.visible .editorial-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.visible .pillar:nth-child(1),
+.reveal.visible .editorial-card:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.reveal.visible .pillar:nth-child(2),
+.reveal.visible .editorial-card:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.reveal.visible .pillar:nth-child(3) {
+  transition-delay: 0.3s;
 }
 
 /* Respect User Motion Preferences */
@@ -511,10 +538,13 @@ iframe {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal .pillar,
+  .reveal .editorial-card {
     opacity: 1;
     transform: none;
     transition: none;
+    transition-delay: 0s;
   }
 
   .parallax-band {
@@ -653,10 +683,10 @@ iframe {
 
   .brand-wordmark-logo {
     background-color: #FAF8F5;
-    padding: 1.5rem 2rem;
-    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
     border: 1px solid var(--dm-border);
-    max-width: 280px;
+    max-width: 140px;
   }
 
   /* Footer */
