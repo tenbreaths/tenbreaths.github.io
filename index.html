@@ -88,7 +88,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="https://tenbreaths.yoga/about">About</a></li>
         <li><a href="class-descriptions.html">Classes</a></li>
-        <li><a href="#workshops">Schedule</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
         <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Newsletter</a></li>
         <li><a href="mailto:yoga@sylviacarignan.com">Contact</a></li>
         <li>
@@ -244,69 +244,4 @@
         <h3>Explore</h3>
         <ul class="footer-links">
           <li><a href="https://tenbreaths.yoga/about">About the Studio</a></li>
-          <li><a href="class-descriptions.html">Class Descriptions</a></li>
-          <li><a href="arrival-guide.html">How to Attend a Class</a></li>
-          <li><a href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">Studio Schedule</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Connect &amp; Policies</h3>
-        <ul class="footer-links">
-          <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Subscribe to Emails</a></li>
-          <li><a href="mailto:yoga@sylviacarignan.com">Contact Sylvia</a></li>
-          <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Ten Breaths Studio. All rights reserved.</span>
-      <span>Frederick, Maryland</span>
-    </div>
-  </footer>
-
-  <!-- Interactive Scripts: Mobile Menu & Scroll Reveal -->
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    function closeMenu() {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    navToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    // Gentle Scroll-Reveal Fade-Ins
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
-
-</body>
-</html>
-```[cite: 14]
+          <li><a href="
