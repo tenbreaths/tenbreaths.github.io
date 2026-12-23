@@ -260,24 +260,12 @@ section[id] {
   font-weight: 500;
 }
 
-/* Hero Studio Title (H1) — Matched to Wordmark Geometric Sans */
+/* Hero Studio Title (H1) */
 .parallax-content h1.hero-studio-title {
-  font-family: 'Montserrat', Roboto, Arial, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(1.9rem, 4.8vw, 3rem);
-  line-height: 1.2;
-  margin-bottom: 0.65rem;
-  letter-spacing: 0.14em;
-}
-
-.parallax-content h1.hero-studio-title .hero-studio-sub {
-  display: block;
-  font-size: 0.52em;
-  font-weight: 400;
-  letter-spacing: 0.32em;
-  margin-top: 0.35rem;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.02em;
 }
 
 .parallax-content h2 {
@@ -777,5 +765,120 @@ iframe {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* Footer Studio Title — Matched to Hero Wordmark Styling (Montserrat) */
+.footer-studio-title {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--canvas);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+}
+
+.footer-studio-sub {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 400;
+  letter-spacing: 0.30em;
+  margin-top: 0.25rem;
+}
+
+/* Inner Content Page Layout (class-descriptions.html, arrival-guide.html) */
+.page-hero {
+  background-color: var(--fog);
+  border-bottom: 1px solid var(--mist-blue);
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 1.5rem);
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--charcoal);
+}
+
+.doc-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.doc-content h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--mist-blue);
+}
+
+.doc-content h2:first-child {
+  margin-top: 0;
+}
+
+.doc-content h3 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.doc-content ul {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.doc-content li {
+  margin-bottom: 0.45rem;
+}
+
+.doc-card {
+  background: var(--fog);
+  border: 1px solid var(--mist-blue);
+  border-radius: 8px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+.doc-card h3 {
+  margin-top: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page-hero {
+    background-color: var(--dm-surface);
+    border-bottom-color: var(--dm-border);
+  }
+
+  .page-hero p {
+    color: var(--dm-muted);
+  }
+
+  .doc-content h2 {
+    border-bottom-color: var(--dm-border);
+  }
+
+  .doc-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+  }
+
+  .footer-studio-title {
+    color: var(--dm-heading);
   }
 }
