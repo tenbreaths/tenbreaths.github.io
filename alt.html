@@ -47,6 +47,12 @@
       border-radius: 6px;
     }
 
+    /* Strong focus ring on the light logo pill */
+    .brand:focus-visible {
+      outline: 3px solid #233036;
+      outline-offset: 3px;
+    }
+
     .nav-toggle {
       color: var(--dm-text);
       border-color: var(--dm-border);
@@ -60,6 +66,19 @@
       color: var(--dm-accent-soft);
     }
 
+    /* High-contrast button text in dark mode (~6.4:1 vs #C8963E) */
+    .btn,
+    .nav-cta {
+      background-color: var(--dm-accent);
+      color: #1B252A !important;
+    }
+
+    .btn:hover,
+    .nav-cta:hover {
+      background-color: var(--dm-accent-soft);
+      color: #1B252A !important;
+    }
+
     /* Alternating Dark Bands */
     .band-alabaster {
       background-color: var(--dm-bg);
@@ -71,11 +90,12 @@
       color: var(--dm-text);
     }
 
+    /* Deeper overlay so small eyebrow text stays crisp over lighter areas */
     .parallax-band::before {
       background: linear-gradient(
         to bottom,
-        rgba(20, 28, 32, 0.62),
-        rgba(20, 28, 32, 0.72)
+        rgba(20, 28, 32, 0.68),
+        rgba(20, 28, 32, 0.78)
       );
     }
 
@@ -93,6 +113,11 @@
 
     .embed-hint {
       color: var(--dm-muted);
+    }
+
+    /* Soft border around the light StudioBookings iframe */
+    iframe {
+      border: 1px solid var(--dm-border);
     }
 
     .editorial-card {
