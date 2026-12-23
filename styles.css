@@ -262,17 +262,17 @@ section[id] {
   gap: 0.85rem;
 }
 
-/* Split Section (Video + Three Pillars) */
+/* Split Section (Portrait Image + Three Pillars) */
 .split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
-.video-frame {
+.feature-image-frame {
   width: 100%;
-  max-width: 360px;
+  max-width: 440px;
   margin: 0 auto;
   border-radius: 10px;
   overflow: hidden;
@@ -280,11 +280,10 @@ section[id] {
   background: var(--fog);
 }
 
-.video-frame video {
+.feature-image-frame img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 9 / 16;
   object-fit: cover;
 }
 
