@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ten Breaths Studio Schedule</title>
+  <title>Ten Breaths Studio — Workshops</title>
   <style>
     body {
       background-color: #FAF8F5;
@@ -14,16 +14,50 @@
       padding: 2rem 1rem;
       line-height: 1.6;
     }
-    h1, h2 {
+    h1, h2, h3 {
       font-family: Georgia, serif;
       color: #596E79;
+      margin-top: 0;
+    }
+    .header {
+      margin-bottom: 2rem;
+    }
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
     }
     .card {
       background: #E6ECEF;
       border: 1px solid #B2C0C7;
       border-radius: 8px;
       padding: 1.5rem;
-      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .badge {
+      background-color: #B2C0C7;
+      color: #233036;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+    .details {
+      font-size: 0.9rem;
+      color: #233036;
+      border-top: 1px solid #B2C0C7;
+      padding-top: 0.75rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
     }
     .btn {
       display: inline-block;
@@ -33,7 +67,16 @@
       padding: 0.75rem 1.25rem;
       border-radius: 6px;
       font-weight: 500;
-      margin-top: 0.75rem;
+      text-align: center;
+    }
+    .btn:hover {
+      background-color: #B48332;
+    }
+    .calendar-section {
+      background: #E6ECEF;
+      border: 1px solid #B2C0C7;
+      border-radius: 8px;
+      padding: 1.5rem;
     }
     iframe {
       width: 100%;
@@ -41,35 +84,116 @@
       border: 0;
       background: #FFFFFF;
       border-radius: 6px;
+      margin-top: 1rem;
     }
   </style>
 </head>
 <body>
-  <h1>Schedule &amp; Workshops Embed Test</h1>
-  <p>Testing whether StudioBookings allows inline framing on desktop and mobile.</p>
+  <header class="header">
+    <h1>Ten Breaths Studio — Workshops</h1>
+    <p>In-person workshops feature small-group spacing with provided blankets, cork blocks, and bolsters. Register below for upcoming dates.</p>
+  </header>
 
-  <section class="card">
-    <h2>1. Workshops View</h2>
-    <iframe
-      src="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops"
-      title="Ten Breaths Studio Workshops"
-      loading="lazy">
-    </iframe>
-    <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
-      Open Workshops Directly
-    </a>
-  </section>
+  <main>
+    <section class="workshop-grid">
+      <!-- Workshop 1 -->
+      <article class="card">
+        <div>
+          <h3>Deep Rest Workshop: Nervous System Reset</h3>
+          <div class="meta">
+            <span class="badge">Fri, Jan 15, 2027 · 6:30–7:45 PM</span>
+            <span class="badge">75 Minutes</span>
+            <span class="badge">8-Mat Cap</span>
+            <span class="badge">$25.00 In-Person</span>
+            <span class="badge">$15.00 Online</span>
+          </div>
+          <p>Settle into 75 minutes of restorative yoga and yoga nidra with provided blankets, cork blocks, and bolsters. Sylvia guides supine shapes for deep rest, sensory and mind-body awareness, and curious self-inquiry into what supports your calm.</p>
+          <div class="details">
+            <strong>Bring:</strong> Warm socks and an extra layer<br />
+            <strong>Props:</strong> Blankets, cork blocks, and bolsters provided
+          </div>
+        </div>
+        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+          Register for Deep Rest
+        </a>
+      </article>
 
-  <section class="card">
-    <h2>2. Class Calendar View</h2>
-    <iframe
-      src="https://studiobookingonline.com/tenbreathsstudio/calendar"
-      title="Ten Breaths Studio Class Calendar"
-      loading="lazy">
-    </iframe>
-    <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
-      Open Class Calendar Directly
-    </a>
-  </section>
+      <!-- Workshop 2 -->
+      <article class="card">
+        <div>
+          <h3>Intro to Restorative Yoga</h3>
+          <div class="meta">
+            <span class="badge">Sun, Feb 7, 2027 · 4:00–5:00 PM</span>
+            <span class="badge">60 Minutes</span>
+            <span class="badge">8-Mat Cap</span>
+            <span class="badge">$0.00 (Free)</span>
+          </div>
+          <p>No yoga experience needed. Rest comfortably on bolsters, blankets, and cork blocks to release tension and quiet your mind in a calm, small-group setting.</p>
+          <div class="details">
+            <strong>Bring:</strong> Warm socks and an extra layer<br />
+            <strong>Props:</strong> Blankets, cork blocks, and bolsters provided
+          </div>
+        </div>
+        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+          Reserve a Mat
+        </a>
+      </article>
+
+      <!-- Workshop 3 -->
+      <article class="card">
+        <div>
+          <h3>Tailored Rest Workshop: Restorative Mat Circuit</h3>
+          <div class="meta">
+            <span class="badge">Sat, Feb 20, 2027 · 6:00–7:30 PM</span>
+            <span class="badge">90 Minutes</span>
+            <span class="badge">5-Mat Cap</span>
+            <span class="badge">$30.00 In-Person</span>
+          </div>
+          <p>Rotate across pre-set mats with blankets, cork blocks, and bolsters over 90 minutes. Optional hands-on adjustments, sensory grounding, and shared mat space foster deep rest, mindful connection, and discovering what fits your body best.</p>
+          <div class="details">
+            <strong>Bring:</strong> Warm socks and an extra layer<br />
+            <strong>Props:</strong> Pre-set bolsters, blankets, cork blocks, and straps
+          </div>
+        </div>
+        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+          Register for Tailored Rest
+        </a>
+      </article>
+
+      <!-- Workshop 4 -->
+      <article class="card">
+        <div>
+          <h3>Rest and Reflect Workshop: Journaling for Deep Awareness</h3>
+          <div class="meta">
+            <span class="badge">Sat, Mar 6, 2027 · 4:00–5:30 PM</span>
+            <span class="badge">90 Minutes</span>
+            <span class="badge">8-Mat Cap</span>
+            <span class="badge">$30.00 In-Person</span>
+          </div>
+          <p>Alternate supported restorative poses and journaling across 90 minutes with provided blankets, cork blocks, and bolsters. Quiet rest, sensory awareness, and reflective writing help uncover inner insights, creative potential, and what fits best.</p>
+          <div class="details">
+            <strong>Bring:</strong> Warm socks, an extra layer, and a journal if preferred<br />
+            <strong>Props:</strong> Blankets, cork blocks, and bolsters provided
+          </div>
+        </div>
+        <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+          Register for Rest &amp; Reflect
+        </a>
+      </article>
+    </section>
+
+    <section class="calendar-section">
+      <h2>Live Workshops Calendar</h2>
+      <p>View upcoming dates and reserve a mat directly below:</p>
+      <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+        Open Full Registration Calendar
+      </a>
+      <iframe
+        src="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops"
+        title="Ten Breaths Studio Workshops Calendar"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
 </body>
 </html>
