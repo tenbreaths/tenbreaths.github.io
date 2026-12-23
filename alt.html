@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ten Breaths Studio — Schedule &amp; Workshops (Dark Mode)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <style>
+    /* Dark Mode Overrides for alt.html */
+    :root {
+      --dm-bg: #1B252A;
+      --dm-surface: #233036;
+      --dm-card: #2B3B42;
+      --dm-border: #3E525C;
+      --dm-text: #FAF8F5;
+      --dm-muted: #D2DCE1;
+      --dm-heading: #E6ECEF;
+      --dm-accent: #C8963E;
+      --dm-accent-soft: #E3C27D;
+    }
+
+    body {
+      background-color: var(--dm-bg);
+      color: var(--dm-text);
+    }
+
+    h1, h2, h3 {
+      color: var(--dm-heading);
+    }
+
+    a {
+      color: var(--dm-accent-soft);
+    }
+
+    /* Dark Navbar with light pill so the dark wordmark stays legible */
+    .navbar {
+      background-color: var(--dm-surface);
+      border-bottom-color: var(--dm-border);
+    }
+
+    .brand {
+      background-color: #FAF8F5;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .nav-toggle {
+      color: var(--dm-text);
+      border-color: var(--dm-border);
+    }
+
+    .nav-links a {
+      color: var(--dm-text);
+    }
+
+    .nav-links a:hover {
+      color: var(--dm-accent-soft);
+    }
+
+    /* Alternating Dark Bands */
+    .band-alabaster {
+      background-color: var(--dm-bg);
+      color: var(--dm-text);
+    }
+
+    .band-fog {
+      background-color: var(--dm-surface);
+      color: var(--dm-text);
+    }
+
+    .parallax-band::before {
+      background: linear-gradient(
+        to bottom,
+        rgba(20, 28, 32, 0.62),
+        rgba(20, 28, 32, 0.72)
+      );
+    }
+
+    /* Cards & Image Frames */
+    .feature-image-frame {
+      background: var(--dm-card);
+      border-color: var(--dm-border);
+    }
+
+    .card {
+      background: var(--dm-card);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+    }
+
+    .embed-hint {
+      color: var(--dm-muted);
+    }
+
+    .editorial-card {
+      background: var(--dm-card);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+    }
+
+    .editorial-card-body p,
+    .pillar p {
+      color: var(--dm-muted);
+    }
+
+    /* Light Brand Mark Pill Band */
+    .brand-wordmark-band {
+      background-color: var(--dm-surface);
+      border-top-color: var(--dm-border);
+    }
+
+    .brand-wordmark-pill {
+      display: inline-block;
+      background-color: #FAF8F5;
+      padding: 1.5rem 2rem;
+      border-radius: 10px;
+      border: 1px solid var(--dm-border);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #131A1E;
+      color: var(--dm-text);
+      border-top: 1px solid var(--dm-border);
+    }
+
+    .footer-bottom {
+      border-top-color: var(--dm-border);
+    }
+
+    /* Mobile nav divider */
+    @media (max-width: 820px) {
+      .nav-links {
+        border-top-color: var(--dm-border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar (Dark Mode with light logo pill) -->
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="https://tenbreaths.yoga/" aria-label="Ten Breaths Studio Home">
+        <img
+          class="brand-logo-icon"
+          src="images/transparent logo with wordmark.png"
+          alt="Ten Breaths Studio"
+          height="52"
+        />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        &#9776;
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="https://tenbreaths.yoga/about">About Ten Breaths</a></li>
+        <li><a href="https://docs.google.com/document/d/1h6aBDeZDwIeTOHZcrKh4chzaApQNDQwQbN6v03XFSl8/edit?tab=t.0" target="_blank" rel="noopener">Class Descriptions</a></li>
+        <li><a href="#workshops">Workshops</a></li>
+        <li><a href="#classes">Studio Schedule</a></li>
+        <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Sunday Newsletter</a></li>
+        <li><a href="mailto:yoga@sylviacarignan.com">Contact Sylvia</a></li>
+        <li>
+          <a class="nav-cta" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+            Reserve a Mat
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Full-Bleed Parallax Hero -->
+    <section class="parallax-band parallax-hero">
+      <div class="parallax-content reveal">
+        <h1 class="hero-studio-title">Ten Breaths Studio</h1>
+        <div class="eyebrow">In-Person in Maryland &middot; Live Online</div>
+        <h2>Deep Rest, Mindful Presence, and Self-Discovery</h2>
+        <p>Supportive restorative yoga, breathwork, and reflective stillness in a calm, small-group setting guided by Sylvia Carignan.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#workshops">View Workshops</a>
+          <a class="btn-outline" href="#classes">Class Schedule</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portrait Image + Three Pillars Split Band -->
+    <section class="band band-alabaster">
+      <div class="band-inner split-grid reveal">
+        <div class="feature-image-frame">
+          <img
+            src="images/pomelli_business_profile_image_1222.png"
+            alt="Sylvia Carignan seated peacefully in meditation on a folded blanket against the mountain mural wall"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2>A Quiet Place to Pause</h2>
+          <p>In-person sessions are kept small with provided bolsters, blankets, cork blocks, and straps. Every posture is offered as an invitation so you can rest without strain or rushing.</p>
+          <div class="pillars-list">
+            <div class="pillar">
+              <h3>Deep Rest</h3>
+              <p>Restorative yoga, guided meditation, intentional silence, and yoga nidra.</p>
+            </div>
+            <div class="pillar">
+              <h3>Mindful Presence</h3>
+              <p>Reconnecting body and mind, bringing awareness to the senses, and building grounded connection.</p>
+            </div>
+            <div class="pillar">
+              <h3>Self-Discovery</h3>
+              <p>Taking time to reflect, uncovering creative potential, and exploring what fits best with curiosity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid-Page Parallax Divider -->
+    <section class="parallax-band parallax-divider">
+      <div class="parallax-content reveal">
+        <h2>Upcoming Workshops &amp; Schedule</h2>
+        <p>Browse upcoming dates below or open the StudioBookings calendar directly to reserve your mat.</p>
+      </div>
+    </section>
+
+    <!-- Schedule Embeds Band -->
+    <section class="band band-alabaster">
+      <div class="band-inner">
+        <!-- Workshops Schedule Embed -->
+        <section class="card reveal" id="workshops">
+          <div class="card-header">
+            <h2>Workshops Schedule</h2>
+          </div>
+          <p class="embed-hint">If the calendar feels tight on a small screen, use the button below to open it full-screen.</p>
+          <iframe
+            src="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops"
+            title="Ten Breaths Studio Workshops Schedule"
+            loading="lazy">
+          </iframe>
+          <div class="card-footer">
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar?module=workshops" target="_blank" rel="noopener">
+              Open Workshops Directly
+            </a>
+          </div>
+        </section>
+
+        <!-- Class Schedule Embed -->
+        <section class="card reveal" id="classes">
+          <div class="card-header">
+            <h2>Class Schedule</h2>
+          </div>
+          <p class="embed-hint">If the calendar feels tight on a small screen, use the button below to open it full-screen.</p>
+          <iframe
+            src="https://studiobookingonline.com/tenbreathsstudio/calendar"
+            title="Ten Breaths Studio Class Schedule"
+            loading="lazy">
+          </iframe>
+          <div class="card-footer">
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+              Open Class Calendar Directly
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Editorial Feature Band (Online & Newsletter) -->
+    <section class="band band-fog">
+      <div class="band-inner editorial-grid reveal">
+        <article class="editorial-card">
+          <img src="images/pomelli_photoshoot_image_16_9_1222(1).png" alt="Headphones resting against an olive bolster next to a mug and rolled yoga mat" loading="lazy" />
+          <div class="editorial-card-body">
+            <div>
+              <h3>Practice From Your Space</h3>
+              <p>Join live online workshops using everyday cushions, folded blankets, and towels when you cannot make it to the studio in person.</p>
+            </div>
+            <a class="btn" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+              Browse Online Dates
+            </a>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <img src="images/pomelli_photoshoot_image_16_9_1222(2).png" alt="Ceramic yoga figurine on a wooden shelf beside a candle, plant, and stack of books" loading="lazy" />
+          <div class="editorial-card-body">
+            <div>
+              <h3>Sunday Newsletter</h3>
+              <p>Receive quiet reflections, practical breathwork prompts, and early notice when new workshops open for registration.</p>
+            </div>
+            <a class="btn" href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">
+              Subscribe to Emails
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand Mark Band (Light Pill Container on Dark Surface) -->
+    <section class="brand-wordmark-band" aria-label="Ten Breaths Studio wordmark">
+      <div class="brand-wordmark-pill">
+        <img class="brand-wordmark-logo" src="images/transparent logo with wordmark.png" alt="Ten Breaths Studio" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <h3>Ten Breaths Studio</h3>
+        <p>by Sylvia Carignan. Small-group restorative yoga, breathwork, and self-inquiry in Maryland and live online.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="https://tenbreaths.yoga/about">About the Studio</a></li>
+          <li><a href="https://docs.google.com/document/d/1h6aBDeZDwIeTOHZcrKh4chzaApQNDQwQbN6v03XFSl8/edit?usp=sharing" target="_blank" rel="noopener">Class Descriptions</a></li>
+          <li><a href="https://docs.google.com/document/d/1vPGWzugOplTNgeUfyY9tsaC9CRV3X1gQV-s-oiUTnUQ/edit?usp=sharing" target="_blank" rel="noopener">How to Attend a Class</a></li>
+          <li><a href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">Studio Schedule</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect &amp; Policies</h3>
+        <ul class="footer-links">
+          <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Subscribe to Emails</a></li>
+          <li><a href="mailto:yoga@sylviacarignan.com">Contact Sylvia</a></li>
+          <li><a href="https://docs.google.com/document/d/1ZKM8jdftZ9E2OSTzq1YPJ5-0cFI_Gjv-LiRUPqbx6AY/edit?usp=sharing" target="_blank" rel="noopener">Terms and Conditions</a></li>
+          <li><a href="https://docs.google.com/document/d/1L4EYgyXxRVjXDU4XrFiQwr-_kO324q-Sz0KaIDwuKe8/edit?usp=sharing" target="_blank" rel="noopener">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ten Breaths Studio. All rights reserved.</span>
+      <span>Frederick, Maryland</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts: Mobile Menu & Scroll Reveal -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // Gentle Scroll-Reveal Fade-Ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
