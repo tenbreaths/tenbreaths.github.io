@@ -66,23 +66,20 @@ section[id] {
   gap: 0.75rem;
 }
 
-/* Brand Logo Placement (Light Backgrounds Only) */
+/* Top Nav Wordmark Logo */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: Georgia, serif;
-  font-size: 1.2rem;
-  color: var(--smoky-blue);
   text-decoration: none;
-  letter-spacing: 0.02em;
-  font-weight: bold;
 }
 
 .brand-logo-icon {
-  height: 34px;
+  height: 52px;
   width: auto;
+  max-width: 180px;
+  object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 .nav-toggle {
@@ -237,16 +234,18 @@ section[id] {
   font-weight: 500;
 }
 
-.parallax-content h1 {
+/* Hero Studio Title (H1) */
+.parallax-content h1.hero-studio-title {
   color: var(--canvas);
-  font-size: clamp(2rem, 4.8vw, 3.15rem);
-  margin-bottom: 1rem;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.02em;
 }
 
 .parallax-content h2 {
   color: var(--canvas);
-  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
-  margin-bottom: 0.75rem;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  margin-bottom: 1rem;
 }
 
 .parallax-content p {
