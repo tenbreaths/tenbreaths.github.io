@@ -260,12 +260,24 @@ section[id] {
   font-weight: 500;
 }
 
-/* Hero Studio Title (H1) */
+/* Hero Studio Title (H1) — Matched to Wordmark Geometric Sans */
 .parallax-content h1.hero-studio-title {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
-  margin-bottom: 0.45rem;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.9rem, 4.8vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.parallax-content h1.hero-studio-title .hero-studio-sub {
+  display: block;
+  font-size: 0.52em;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  margin-top: 0.35rem;
 }
 
 .parallax-content h2 {
