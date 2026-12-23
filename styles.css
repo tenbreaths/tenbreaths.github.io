@@ -882,3 +882,87 @@ iframe {
     color: var(--dm-heading);
   }
 }
+
+/* =====================================================================
+   HOMEPAGE POLISH UPDATES (#1 Visual Hierarchy, #2 Micro-Details, #3 Embed Polish)
+   ===================================================================== */
+
+/* #1. Give the hero stack breathing room */
+.eyebrow {
+  margin-top: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.parallax-content h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* #2. Section eyebrows matching the brand accent */
+.section-eyebrow {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--goldenrod);
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+/* #1. Curated Three Pillars with left goldenrod accent borders & spacing */
+.pillars-list {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.pillar {
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--goldenrod);
+}
+
+.pillar + .pillar {
+  padding-top: 0.25rem;
+}
+
+/* #1. Gentle hover lift & soft shadow on editorial cards */
+.editorial-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 48, 54, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-card {
+    transition: none;
+  }
+  .editorial-card:hover {
+    transform: none;
+  }
+}
+
+/* #3. Soften StudioBookings iframe framing */
+iframe {
+  box-shadow: 0 6px 20px rgba(35, 48, 54, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  .section-eyebrow {
+    color: var(--dm-accent-soft);
+  }
+
+  .pillar {
+    border-left-color: var(--dm-accent);
+  }
+
+  .editorial-card:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  iframe {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
