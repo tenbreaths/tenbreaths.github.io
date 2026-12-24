@@ -256,22 +256,35 @@ section[id] {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--honey-gold);
-  margin-bottom: 0.75rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.15rem;
   font-weight: 500;
 }
 
-/* Hero Studio Title (H1) */
+/* Hero Studio Title (H1) — Matched to Wordmark Geometric Sans */
 .parallax-content h1.hero-studio-title {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
-  margin-bottom: 0.45rem;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.9rem, 4.8vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.parallax-content h1.hero-studio-title .hero-studio-sub {
+  display: block;
+  font-size: 0.52em;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  margin-top: 0.35rem;
 }
 
 .parallax-content h2 {
   color: var(--canvas);
   font-size: clamp(1.45rem, 3vw, 2.15rem);
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .parallax-content p {
@@ -286,6 +299,18 @@ section[id] {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.85rem;
+}
+
+/* Section eyebrows matching the brand accent */
+.section-eyebrow {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--goldenrod);
+  margin-bottom: 0.45rem;
+  display: block;
 }
 
 /* Split Section (Portrait Image + Three Pillars) */
@@ -315,8 +340,17 @@ section[id] {
 
 .pillars-list {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.pillar {
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--goldenrod);
+}
+
+.pillar + .pillar {
+  padding-top: 0.25rem;
 }
 
 .pillar h3 {
@@ -343,6 +377,12 @@ section[id] {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 48, 54, 0.08);
 }
 
 .editorial-card img {
@@ -414,6 +454,7 @@ iframe {
   border: 0;
   background: var(--white);
   border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(35, 48, 54, 0.06);
 }
 
 /* Light Brand Mark Band (Warm Alabaster #FAF8F5) */
@@ -451,6 +492,26 @@ iframe {
   color: var(--canvas);
   font-size: 1.1rem;
   margin-bottom: 0.75rem;
+}
+
+/* Footer Studio Title — Matched to Hero Wordmark Styling (Montserrat) */
+.footer-studio-title {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--canvas);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+}
+
+.footer-studio-sub {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 400;
+  letter-spacing: 0.30em;
+  margin-top: 0.25rem;
 }
 
 .footer p {
@@ -491,6 +552,77 @@ iframe {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* Inner Content Page Layout (class-descriptions.html, arrival-guide.html, for-teachers.html, etc.) */
+.page-hero {
+  background-color: var(--fog);
+  border-bottom: 1px solid var(--mist-blue);
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 1.5rem);
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--charcoal);
+}
+
+.doc-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.doc-content h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--mist-blue);
+}
+
+.doc-content h2:first-child {
+  margin-top: 0;
+}
+
+.doc-content h3 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.doc-content ul {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.doc-content li {
+  margin-bottom: 0.45rem;
+}
+
+.doc-card {
+  background: var(--fog);
+  border: 1px solid var(--mist-blue);
+  border-radius: 8px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+.doc-card h3 {
+  margin-top: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Scroll Reveal Animation (Softer Upward Glide + Staggered Delays) */
@@ -540,11 +672,16 @@ iframe {
 
   .reveal,
   .reveal .pillar,
-  .reveal .editorial-card {
+  .reveal .editorial-card,
+  .editorial-card {
     opacity: 1;
     transform: none;
     transition: none;
     transition-delay: 0s;
+  }
+
+  .editorial-card:hover {
+    transform: none;
   }
 
   .parallax-band {
@@ -643,6 +780,14 @@ iframe {
     );
   }
 
+  .section-eyebrow {
+    color: var(--dm-accent-soft);
+  }
+
+  .pillar {
+    border-left-color: var(--dm-accent);
+  }
+
   /* Cards & Image Frames */
   .feature-image-frame {
     background: var(--dm-card);
@@ -662,12 +807,17 @@ iframe {
   /* Soft border around the light StudioBookings iframe */
   iframe {
     border: 1px solid var(--dm-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 
   .editorial-card {
     background: var(--dm-card);
     border-color: var(--dm-border);
     color: var(--dm-text);
+  }
+
+  .editorial-card:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
   }
 
   .editorial-card-body p,
@@ -687,6 +837,29 @@ iframe {
     border-radius: 8px;
     border: 1px solid var(--dm-border);
     max-width: 140px;
+  }
+
+  /* Inner Page Dark Mode */
+  .page-hero {
+    background-color: var(--dm-surface);
+    border-bottom-color: var(--dm-border);
+  }
+
+  .page-hero p {
+    color: var(--dm-muted);
+  }
+
+  .doc-content h2 {
+    border-bottom-color: var(--dm-border);
+  }
+
+  .doc-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+  }
+
+  .footer-studio-title {
+    color: var(--dm-heading);
   }
 
   /* Footer */
@@ -765,204 +938,5 @@ iframe {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
-  }
-}
-
-/* Footer Studio Title — Matched to Hero Wordmark Styling (Montserrat) */
-.footer-studio-title {
-  font-family: 'Montserrat', Roboto, Arial, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: var(--canvas);
-  font-size: 1.15rem;
-  line-height: 1.25;
-  letter-spacing: 0.14em;
-  margin-bottom: 0.75rem;
-}
-
-.footer-studio-sub {
-  display: block;
-  font-size: 0.62em;
-  font-weight: 400;
-  letter-spacing: 0.30em;
-  margin-top: 0.25rem;
-}
-
-/* Inner Content Page Layout (class-descriptions.html, arrival-guide.html) */
-.page-hero {
-  background-color: var(--fog);
-  border-bottom: 1px solid var(--mist-blue);
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 1.5rem);
-  text-align: center;
-}
-
-.page-hero h1 {
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  margin-bottom: 0.5rem;
-}
-
-.page-hero p {
-  max-width: 640px;
-  margin: 0 auto;
-  color: var(--charcoal);
-}
-
-.doc-content {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.doc-content h2 {
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--mist-blue);
-}
-
-.doc-content h2:first-child {
-  margin-top: 0;
-}
-
-.doc-content h3 {
-  font-size: 1.15rem;
-  margin-top: 1.5rem;
-  margin-bottom: 0.4rem;
-}
-
-.doc-content ul {
-  padding-left: 1.35rem;
-  margin: 0.5rem 0 1.25rem;
-}
-
-.doc-content li {
-  margin-bottom: 0.45rem;
-}
-
-.doc-card {
-  background: var(--fog);
-  border: 1px solid var(--mist-blue);
-  border-radius: 8px;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  margin-bottom: 1.5rem;
-}
-
-.doc-card h3 {
-  margin-top: 0;
-}
-
-.back-link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .page-hero {
-    background-color: var(--dm-surface);
-    border-bottom-color: var(--dm-border);
-  }
-
-  .page-hero p {
-    color: var(--dm-muted);
-  }
-
-  .doc-content h2 {
-    border-bottom-color: var(--dm-border);
-  }
-
-  .doc-card {
-    background: var(--dm-card);
-    border-color: var(--dm-border);
-  }
-
-  .footer-studio-title {
-    color: var(--dm-heading);
-  }
-}
-
-/* =====================================================================
-   HOMEPAGE POLISH UPDATES (#1 Visual Hierarchy, #2 Micro-Details, #3 Embed Polish)
-   ===================================================================== */
-
-/* #1. Give the hero stack breathing room */
-.eyebrow {
-  margin-top: 0.75rem;
-  margin-bottom: 1.15rem;
-}
-
-.parallax-content h2 {
-  margin-bottom: 1.25rem;
-}
-
-/* #2. Section eyebrows matching the brand accent */
-.section-eyebrow {
-  font-family: 'Montserrat', Roboto, Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--goldenrod);
-  margin-bottom: 0.45rem;
-  display: block;
-}
-
-/* #1. Curated Three Pillars with left goldenrod accent borders & spacing */
-.pillars-list {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 1.75rem;
-}
-
-.pillar {
-  padding-left: 1.15rem;
-  border-left: 2px solid var(--goldenrod);
-}
-
-.pillar + .pillar {
-  padding-top: 0.25rem;
-}
-
-/* #1. Gentle hover lift & soft shadow on editorial cards */
-.editorial-card {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-}
-
-.editorial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(35, 48, 54, 0.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editorial-card {
-    transition: none;
-  }
-  .editorial-card:hover {
-    transform: none;
-  }
-}
-
-/* #3. Soften StudioBookings iframe framing */
-iframe {
-  box-shadow: 0 6px 20px rgba(35, 48, 54, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  .section-eyebrow {
-    color: var(--dm-accent-soft);
-  }
-
-  .pillar {
-    border-left-color: var(--dm-accent);
-  }
-
-  .editorial-card:hover {
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-  }
-
-  iframe {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 }
