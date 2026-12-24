@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | Ten Breaths Studio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="images/transparent logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Ten Breaths Studio Home">
+        <img
+          class="brand-logo-icon"
+          src="images/transparent logo with wordmark.png"
+          alt="Ten Breaths Studio"
+          width="130"
+          height="52"
+        />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        &#9776;
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="about.html">About</a></li>
+        <li><a href="class-descriptions.html">Classes</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Newsletter</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a class="nav-cta" href="https://studiobookingonline.com/tenbreathsstudio/calendar" target="_blank" rel="noopener">
+            Reserve a Mat
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="band band-alabaster">
+      <div class="doc-content" style="text-align: center; padding: 2rem 0;">
+        <span class="section-eyebrow">404 &middot; Page Not Found</span>
+        <h1 style="font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1rem;">Take a Breath&mdash;This Page Moved</h1>
+        <p style="max-width: 540px; margin: 0 auto 2rem;">
+          The link you followed may be outdated or mistyped. You can head back to the homepage, check the upcoming schedule or send a quick note.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="index.html">Back to Home</a>
+          <a class="btn" href="schedule.html">View Schedule</a>
+          <a class="btn" href="contact.html">Contact Sylvia</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-wordmark-band" aria-label="Ten Breaths Studio wordmark">
+      <img class="brand-wordmark-logo" src="images/transparent logo with wordmark.png" alt="Ten Breaths Studio" width="120" height="120" loading="lazy" decoding="async" />
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <h3 class="footer-studio-title">Ten Breaths <span class="footer-studio-sub">Studio</span></h3>
+        <p>Restorative yoga workshops in Frederick, Maryland and live online.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About the Studio</a></li>
+          <li><a href="class-descriptions.html">Class Descriptions</a></li>
+          <li><a href="arrival-guide.html">How to Attend a Class</a></li>
+          <li><a href="schedule.html">Studio Schedule</a></li>
+          <li><a href="for-teachers.html">For Guest Teachers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect &amp; Policies</h3>
+        <ul class="footer-links">
+          <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Subscribe to Emails</a></li>
+          <li><a href="contact.html">Contact Sylvia</a></li>
+          <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ten Breaths Studio. All rights reserved.</span>
+      <span>Frederick, Maryland</span>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  </script>
+
+</body>
+</html>
