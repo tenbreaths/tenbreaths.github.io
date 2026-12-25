@@ -245,12 +245,12 @@ section[id] {
 
 .parallax-hero {
   min-height: 76vh;
-  background-image: url('images/pomelli_photoshoot_image_16_9_1220.png');
+  background-image: url('images/hero-resting-bolster.webp');
 }
 
 .parallax-divider {
   min-height: 48vh;
-  background-image: url('images/pomelli_photoshoot_image_16_9_1222.png');
+  background-image: url('images/studio-bolster-blocks.webp');
 }
 
 .parallax-band::before {
