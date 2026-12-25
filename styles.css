@@ -1061,3 +1061,32 @@ iframe {
     color: var(--dm-muted);
   }
 }
+
+/* Down-page heading spacing inside .doc-content */
+.doc-content h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--mist-blue);
+}
+
+.doc-content h2:first-child {
+  margin-top: 0;
+}
+
+.doc-content h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.doc-card h3:first-child {
+  margin-top: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .doc-content h2 {
+    border-bottom-color: var(--dm-border);
+  }
+}
