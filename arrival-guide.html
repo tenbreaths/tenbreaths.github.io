@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://studiobookingonline.com https://docs.google.com;" />
   <title>Arrival Guide | Ten Breaths Studio</title>
   <meta
     name="description"
@@ -180,73 +181,7 @@
     </div>
   </footer>
 
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    function closeMenu() {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    navToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    // Gentle Scroll-Reveal Fade-Ins
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('revealAddressBtn');
-      const panel = document.getElementById('revealedAddress');
-      const addressEl = document.getElementById('addressText');
-      const appleLink = document.getElementById('appleMapsLink');
-      const googleLink = document.getElementById('googleMapsLink');
-
-      if (!btn || !panel) return;
-
-      btn.addEventListener('click', function () {
-        const parts = ['200 Timber', 'View Court', 'Frederick', 'MD'];
-        const fullAddress = parts[0] + ' ' + parts[1] + ', ' + parts[2] + ', ' + parts[3];
-        const encoded = encodeURIComponent(fullAddress);
-
-        addressEl.textContent = fullAddress;
-        appleLink.href = 'https://maps.apple.com/?q=' + encoded;
-        googleLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encoded;
-
-        panel.hidden = false;
-        btn.setAttribute('aria-expanded', 'true');
-        btn.textContent = 'Street address shown below';
-        btn.disabled = true;
-      });
-    })();
-  </script>
+  <script src="script.js" defer></script>
 
 </body>
 </html>

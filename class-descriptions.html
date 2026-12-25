@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://studiobookingonline.com https://docs.google.com;" />
   <title>Workshops &amp; Series | Ten Breaths Studio</title>
   <meta name="description" content="Restorative yoga workshops, multi-week series, FAQs, prop guidance and booking policies at Ten Breaths Studio." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
@@ -10,6 +11,95 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=14" />
+  <!-- FAQ Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Restorative Yoga different from Yin Yoga or a Gentle Flow class?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gentle flow classes emphasize active movement, while Yin Yoga uses longer holds to place gentle stress on deeper connective tissues. In Restorative Yoga, we use props for passive relaxation rather than deepening a stretch, supporting your body so ease unfolds naturally without muscular effort."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need prior yoga experience or flexibility to attend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not at all. I add props to support every posture to meet you where you are, so workshops and multi-week series are open to complete beginners, experienced practitioners and anyone seeking greater self-awareness, balance or deep rest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I need to bring?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Please check the arrival guide for studio address and details."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens during a typical workshop or series session?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "60-minute restorative yoga workshops generally include 3 to 5 long-held postures paired with intentional breathwork, slow transitions and space for self-inquiry. Longer workshops (75, 90 or 120 minutes) and multi-week workshop series may incorporate a variety of breathwork, creative expression and journaling, seasonal visualizations and deep rest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are in-person workshops and series kept small?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keeping attendance small keeps the studio calm, uncrowded and grounded. A small group size gives you comfortable spacing, generous prop access and thoughtful 1:1 attention and guidance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do live online sessions work and do I need to keep my camera on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I host live online workshops and multi-week series virtually so you can join from your own space. Keeping your camera on is completely optional."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What props do I need when practicing Restorative Yoga online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do not need specialized studio gear to join virtually. Alongside your yoga mat or a comfortable spot on the floor, you can substitute a few everyday items for traditional props. Here are some suggestions: - 2–3 firm bed pillows or couch cushions to support you like a bolster - 2–3 folded bath towels or dense blankets for head, neck and cozy warmth - 2 thick hardcover books or yoga blocks if you have them handy - A soft scarf or washcloth if you enjoy gently shading your eyes during rest"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I reserve a spot and how does the waitlist work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Register for workshops or multi-week series on StudioBooking. Because in-person sessions are kept small, spots fill quickly—if a workshop or series fills up, join the waitlist on StudioBooking so the system notifies you automatically if a space opens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is your cancellation policy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because each in-person workshop or series has limited space, cancel or reschedule on StudioBooking at least 48 hours before the workshop or series start time so I can open your spot to someone on the waitlist."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I have an injury, chronic pain or feel restless when slowing down—can I still join?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Share any injuries, sensitivities or comfort notes with me when you book on StudioBooking or before the session starts so I can tailor prop support to your body. If slowing down feels unfamiliar or restless at first, you do not need to force quiet—approach your experience with curiosity and openness."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -257,35 +347,7 @@
     </div>
   </footer>
 
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    function closeMenu() {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    navToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-  </script>
+  <script src="script.js" defer></script>
 
 </body>
 </html>
