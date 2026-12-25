@@ -5,6 +5,7 @@
   --slate-blue: #7D919C;
   --mist-blue: #B2C0C7;
   --goldenrod: #C8963E;
+  --goldenrod-dark: #8F651D;
   --honey-gold: #E3C27D;
   --charcoal: #233036;
   --white: #FFFFFF;
@@ -72,6 +73,18 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
+/* Section Eyebrow */
+.section-eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+  margin-bottom: 0.5rem;
+}
+
 /* Top Navigation Bar (Light Background: Pale Morning Fog #E6ECEF) */
 .navbar {
   position: sticky;
@@ -92,7 +105,6 @@ section[id] {
   gap: 0.75rem;
 }
 
-/* Top Nav Wordmark Logo */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -142,8 +154,17 @@ section[id] {
   text-underline-offset: 4px;
 }
 
+/* Active-Page Indicator in Top Navigation */
+.nav-links a[aria-current="page"] {
+  color: var(--smoky-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--goldenrod);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 .nav-cta {
-  background-color: var(--goldenrod);
+  background-color: var(--goldenrod-dark);
   color: var(--white) !important;
   padding: 0.6rem 1.1rem;
   border-radius: 6px;
@@ -152,13 +173,13 @@ section[id] {
 }
 
 .nav-cta:hover {
-  background-color: #B48332;
+  background-color: var(--charcoal);
 }
 
-/* Buttons */
+/* Buttons (WCAG AA Contrast with White Text) */
 .btn {
   display: inline-block;
-  background-color: var(--goldenrod);
+  background-color: var(--goldenrod-dark);
   color: var(--white);
   text-decoration: none;
   padding: 0.75rem 1.35rem;
@@ -170,7 +191,7 @@ section[id] {
 }
 
 .btn:hover {
-  background-color: #B48332;
+  background-color: var(--charcoal);
 }
 
 .btn-outline {
@@ -238,38 +259,38 @@ section[id] {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(35, 48, 54, 0.50),
-    rgba(35, 48, 54, 0.58)
+    rgba(35, 48, 54, 0.56),
+    rgba(35, 48, 54, 0.68)
   );
 }
 
 .parallax-content {
   position: relative;
   z-index: 1;
-  max-width: 740px;
+  max-width: 760px;
   margin: 0 auto;
   text-align: center;
 }
 
 .eyebrow {
+  font-family: 'Montserrat', Roboto, Arial, sans-serif;
   font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--honey-gold);
-  margin-top: 0.75rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
   font-weight: 500;
 }
 
-/* Hero Studio Title (H1) — Matched to Wordmark Geometric Sans */
+/* Hero Studio Title (H1) */
 .parallax-content h1.hero-studio-title {
   font-family: 'Montserrat', Roboto, Arial, sans-serif;
   font-weight: 500;
   text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(1.9rem, 4.8vw, 3rem);
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
   line-height: 1.2;
-  margin-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
   letter-spacing: 0.14em;
 }
 
@@ -284,14 +305,16 @@ section[id] {
 .parallax-content h2 {
   color: var(--canvas);
   font-size: clamp(1.45rem, 3vw, 2.15rem);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
-.parallax-content p {
+.parallax-content p,
+.parallax-content .hero-subheadline {
   color: var(--canvas);
   font-size: clamp(1rem, 2vw, 1.15rem);
-  margin: 0 auto 1.75rem;
-  max-width: 600px;
+  margin: 0 auto 2rem;
+  max-width: 640px;
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -301,19 +324,7 @@ section[id] {
   gap: 0.85rem;
 }
 
-/* Section eyebrows matching the brand accent */
-.section-eyebrow {
-  font-family: 'Montserrat', Roboto, Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--goldenrod);
-  margin-bottom: 0.45rem;
-  display: block;
-}
-
-/* Split Section (Portrait Image + Three Pillars) */
+/* Split Section (Portrait Image + Supporting Copy & Three Pillars) */
 .split-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -340,21 +351,17 @@ section[id] {
 
 .pillars-list {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.35rem;
   margin-top: 1.75rem;
 }
 
 .pillar {
+  border-left: 3px solid var(--goldenrod);
   padding-left: 1.15rem;
-  border-left: 2px solid var(--goldenrod);
-}
-
-.pillar + .pillar {
-  padding-top: 0.25rem;
 }
 
 .pillar h3 {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
   font-size: 1.2rem;
 }
 
@@ -377,12 +384,12 @@ section[id] {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .editorial-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(35, 48, 54, 0.08);
+  box-shadow: 0 10px 24px rgba(35, 48, 54, 0.08);
 }
 
 .editorial-card img {
@@ -440,12 +447,6 @@ section[id] {
   margin: 0 0 1rem;
 }
 
-.card-footer {
-  margin-top: 1.15rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
 iframe {
   width: 100%;
   height: 75vh;
@@ -454,7 +455,72 @@ iframe {
   border: 0;
   background: var(--white);
   border-radius: 6px;
-  box-shadow: 0 6px 20px rgba(35, 48, 54, 0.06);
+  box-shadow: 0 4px 16px rgba(35, 48, 54, 0.08);
+}
+
+/* Native HTML <details>/<summary> FAQ Accordions */
+.faq-item {
+  background: var(--fog);
+  border: 1px solid var(--mist-blue);
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--goldenrod);
+}
+
+.faq-item summary {
+  font-family: Georgia, serif;
+  font-size: 1.08rem;
+  color: var(--smoky-blue);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--goldenrod);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "\2212";
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid var(--goldenrod);
+  outline-offset: -3px;
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.15rem;
+  border-top: 1px solid var(--mist-blue);
+}
+
+.faq-answer p:first-child {
+  margin-top: 0.85rem;
+}
+
+.faq-answer p:last-child,
+.faq-answer ul:last-child {
+  margin-bottom: 0;
 }
 
 /* Light Brand Mark Band (Warm Alabaster #FAF8F5) */
@@ -494,24 +560,16 @@ iframe {
   margin-bottom: 0.75rem;
 }
 
-/* Footer Studio Title — Matched to Hero Wordmark Styling (Montserrat) */
 .footer-studio-title {
   font-family: 'Montserrat', Roboto, Arial, sans-serif;
-  font-weight: 500;
   text-transform: uppercase;
-  color: var(--canvas);
-  font-size: 1.15rem;
-  line-height: 1.25;
-  letter-spacing: 0.14em;
-  margin-bottom: 0.75rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
 .footer-studio-sub {
-  display: block;
-  font-size: 0.62em;
   font-weight: 400;
-  letter-spacing: 0.30em;
-  margin-top: 0.25rem;
+  letter-spacing: 0.18em;
 }
 
 .footer p {
@@ -554,78 +612,7 @@ iframe {
   gap: 0.5rem;
 }
 
-/* Inner Content Page Layout (class-descriptions.html, arrival-guide.html, for-teachers.html, etc.) */
-.page-hero {
-  background-color: var(--fog);
-  border-bottom: 1px solid var(--mist-blue);
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 1.5rem);
-  text-align: center;
-}
-
-.page-hero h1 {
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  margin-bottom: 0.5rem;
-}
-
-.page-hero p {
-  max-width: 640px;
-  margin: 0 auto;
-  color: var(--charcoal);
-}
-
-.doc-content {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.doc-content h2 {
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--mist-blue);
-}
-
-.doc-content h2:first-child {
-  margin-top: 0;
-}
-
-.doc-content h3 {
-  font-size: 1.15rem;
-  margin-top: 1.5rem;
-  margin-bottom: 0.4rem;
-}
-
-.doc-content ul {
-  padding-left: 1.35rem;
-  margin: 0.5rem 0 1.25rem;
-}
-
-.doc-content li {
-  margin-bottom: 0.45rem;
-}
-
-.doc-card {
-  background: var(--fog);
-  border: 1px solid var(--mist-blue);
-  border-radius: 8px;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  margin-bottom: 1.5rem;
-}
-
-.doc-card h3 {
-  margin-top: 0;
-}
-
-.back-link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Scroll Reveal Animation (Softer Upward Glide + Staggered Delays) */
+/* Scroll Reveal Animation */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -673,15 +660,11 @@ iframe {
   .reveal,
   .reveal .pillar,
   .reveal .editorial-card,
-  .editorial-card {
+  .editorial-card:hover {
     opacity: 1;
     transform: none;
     transition: none;
     transition-delay: 0s;
-  }
-
-  .editorial-card:hover {
-    transform: none;
   }
 
   .parallax-band {
@@ -689,7 +672,7 @@ iframe {
   }
 }
 
-/* Automatic Dark Mode (Matches Device Preference) */
+/* Automatic Dark Mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --dm-bg: #1B252A;
@@ -716,7 +699,10 @@ iframe {
     color: var(--dm-accent-soft);
   }
 
-  /* Dark Navbar with light pill so the dark wordmark stays legible */
+  .section-eyebrow {
+    color: var(--dm-accent-soft);
+  }
+
   .navbar {
     background-color: var(--dm-surface);
     border-bottom-color: var(--dm-border);
@@ -728,7 +714,6 @@ iframe {
     border-radius: 6px;
   }
 
-  /* Strong focus ring on the light logo pill */
   .brand:focus-visible {
     outline: 3px solid #233036;
     outline-offset: 3px;
@@ -747,7 +732,11 @@ iframe {
     color: var(--dm-accent-soft);
   }
 
-  /* High-contrast button text in dark mode (~6.4:1 vs #C8963E) */
+  .nav-links a[aria-current="page"] {
+    color: var(--dm-accent-soft);
+    text-decoration-color: var(--dm-accent);
+  }
+
   .btn,
   .nav-cta {
     background-color: var(--dm-accent);
@@ -760,7 +749,6 @@ iframe {
     color: #1B252A !important;
   }
 
-  /* Alternating Dark Bands */
   .band-alabaster {
     background-color: var(--dm-bg);
     color: var(--dm-text);
@@ -771,7 +759,6 @@ iframe {
     color: var(--dm-text);
   }
 
-  /* Deeper overlay so small eyebrow text stays crisp over lighter areas */
   .parallax-band::before {
     background: linear-gradient(
       to bottom,
@@ -780,15 +767,6 @@ iframe {
     );
   }
 
-  .section-eyebrow {
-    color: var(--dm-accent-soft);
-  }
-
-  .pillar {
-    border-left-color: var(--dm-accent);
-  }
-
-  /* Cards & Image Frames */
   .feature-image-frame {
     background: var(--dm-card);
     border-color: var(--dm-border);
@@ -804,10 +782,9 @@ iframe {
     color: var(--dm-muted);
   }
 
-  /* Soft border around the light StudioBookings iframe */
   iframe {
     border: 1px solid var(--dm-border);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
 
   .editorial-card {
@@ -816,16 +793,28 @@ iframe {
     color: var(--dm-text);
   }
 
-  .editorial-card:hover {
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-  }
-
   .editorial-card-body p,
   .pillar p {
     color: var(--dm-muted);
   }
 
-  /* Light Brand Mark Pill Band */
+  .faq-item {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+  }
+
+  .faq-item[open] {
+    border-color: var(--dm-accent);
+  }
+
+  .faq-item summary {
+    color: var(--dm-heading);
+  }
+
+  .faq-answer {
+    border-top-color: var(--dm-border);
+  }
+
   .brand-wordmark-band {
     background-color: var(--dm-surface);
     border-top-color: var(--dm-border);
@@ -839,30 +828,6 @@ iframe {
     max-width: 140px;
   }
 
-  /* Inner Page Dark Mode */
-  .page-hero {
-    background-color: var(--dm-surface);
-    border-bottom-color: var(--dm-border);
-  }
-
-  .page-hero p {
-    color: var(--dm-muted);
-  }
-
-  .doc-content h2 {
-    border-bottom-color: var(--dm-border);
-  }
-
-  .doc-card {
-    background: var(--dm-card);
-    border-color: var(--dm-border);
-  }
-
-  .footer-studio-title {
-    color: var(--dm-heading);
-  }
-
-  /* Footer */
   .footer {
     background-color: #131A1E;
     color: var(--dm-text);
@@ -877,6 +842,71 @@ iframe {
     .nav-links {
       border-top-color: var(--dm-border);
     }
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  .navbar,
+  .footer,
+  .brand-wordmark-band,
+  .skip-link,
+  .nav-toggle,
+  .back-link,
+  iframe,
+  .btn,
+  .btn-outline {
+    display: none !important;
+  }
+
+  body,
+  .band,
+  .band-alabaster,
+  .band-fog,
+  .page-hero,
+  .doc-card,
+  .faq-item {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .band,
+  .page-hero {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  h1, h2, h3, p, li, summary {
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  .reveal,
+  .reveal .pillar,
+  .reveal .editorial-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  details.faq-item > .faq-answer {
+    display: block !important;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .doc-card,
+  .faq-item {
+    page-break-inside: avoid;
   }
 }
 
@@ -928,7 +958,6 @@ iframe {
     align-items: flex-start;
   }
 
-  .card-footer .btn,
   .hero-actions .btn,
   .hero-actions .btn-outline {
     width: 100%;
