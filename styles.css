@@ -221,6 +221,12 @@ section[id] {
   margin: 0 auto;
 }
 
+.page-hero .band-inner,
+.doc-content {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
 .band-alabaster {
   background-color: var(--canvas);
   color: var(--charcoal);
@@ -282,25 +288,24 @@ section[id] {
   font-weight: 500;
 }
 
-/* Hero Headline (H1) — Uppercase Montserrat Style */
-.parallax-content h1,
+/* Hero Studio Title (H1) */
 .parallax-content h1.hero-studio-title {
   font-family: 'Montserrat', Roboto, Arial, sans-serif;
   font-weight: 500;
   text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(2rem, 4.6vw, 3.25rem);
-  line-height: 1.25;
-  margin-bottom: 1.15rem;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
   letter-spacing: 0.14em;
 }
 
 .parallax-content h1.hero-studio-title .hero-studio-sub {
-  display: inline;
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  margin-top: 0;
+  display: block;
+  font-size: 0.52em;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  margin-top: 0.35rem;
 }
 
 .parallax-content h2 {
