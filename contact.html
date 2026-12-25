@@ -27,6 +27,7 @@
           class="brand-logo-icon"
           src="images/logo-wordmark.png"
           alt="Ten Breaths Studio"
+          width="130"
           height="52"
         />
       </a>
@@ -49,11 +50,14 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="page-hero">
-      <div class="band-inner">
-        <span class="section-eyebrow">Get in Touch</span>
+    <!-- Option 1: Clean Editorial Header (aligned to 75% desktop container) -->
+    <section class="page-hero page-hero--editorial">
+      <div class="doc-content">
+        <span class="page-hero-eyebrow">Get in Touch</span>
         <h1>Contact Ten Breaths Studio</h1>
-        <p>Questions about upcoming restorative yoga workshops, prop support, online sessions or guest teaching? Send a message below.</p>
+        <hr class="page-hero-rule" />
+        <p class="page-hero-lead">Questions about upcoming restorative yoga workshops, prop support, online sessions or guest teaching? Send a message below.</p>
+        <p class="page-hero-meta">Frederick, Maryland &middot; Replies within 1&ndash;2 business days</p>
       </div>
     </section>
 
@@ -63,10 +67,9 @@
           <h2>Send a Message</h2>
           <p>Use the form below to reach out. I typically respond within 1&ndash;2 business days.</p>
 
-          <!-- Replace the src URL below with your published Google Form embed URL -->
           <div style="margin-top: 1.5rem;">
             <iframe
-              src="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_ID_HERE/viewform?embedded=true"
+              src="https://docs.google.com/forms/d/e/1FAIpQLSd6YQ4ipEg9-SXnbEsTK8dO0OSHyOa-e_cII4Y_xn9AyUL65A/viewform?embedded=true"
               title="Ten Breaths Studio Contact Form"
               loading="lazy"
               style="width: 100%; min-height: 680px; border: 0; border-radius: 6px; background: var(--white);">
@@ -74,19 +77,9 @@
             </iframe>
           </div>
           <p class="embed-hint" style="margin-top: 0.85rem;">
-            <strong>Setup note:</strong> Replace <code>YOUR_GOOGLE_FORM_ID_HERE</code> in the iframe <code>src</code> above with the embed link from your Google Form (<em>Send &rarr; &lt;&gt; Embed HTML</em>).
+            Having trouble viewing the embedded form?
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6YQ4ipEg9-SXnbEsTK8dO0OSHyOa-e_cII4Y_xn9AyUL65A/viewform?usp=publish-editor" target="_blank" rel="noopener">Open it in a new tab</a>.
           </p>
-        </div>
-
-        <div class="doc-card">
-          <h3>Suggested Questions for Your Google Form</h3>
-          <ul>
-            <li><strong>Name</strong> (Short answer, required)</li>
-            <li><strong>Email Address</strong> (Short answer, required)</li>
-            <li><strong>What can I help you with?</strong> (Dropdown or multiple choice: Workshop question / Online session / Prop or comfort note / Guest teaching / Other)</li>
-            <li><strong>Message</strong> (Paragraph, required)</li>
-            <li><strong>How would you prefer a reply?</strong> (Optional: Email / Phone)</li>
-          </ul>
         </div>
 
         <div class="doc-card">
@@ -100,7 +93,7 @@
     </section>
 
     <section class="brand-wordmark-band" aria-label="Ten Breaths Studio wordmark">
-      <img class="brand-wordmark-logo" src="images/logo-wordmark.png" alt="Ten Breaths Studio" loading="lazy" />
+      <img class="brand-wordmark-logo" src="images/logo-wordmark.png" alt="Ten Breaths Studio" width="120" height="120" loading="lazy" decoding="async" />
     </section>
   </main>
 
@@ -124,7 +117,7 @@
         <h3>Connect &amp; Policies</h3>
         <ul class="footer-links">
           <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Subscribe to Emails</a></li>
-          <li><a href="contact.html">Contact Sylvia</a></li>
+          <li><a href="contact.html" aria-current="page">Contact Sylvia</a></li>
           <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
         </ul>
