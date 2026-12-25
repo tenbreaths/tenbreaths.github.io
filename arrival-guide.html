@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
 
@@ -34,7 +34,7 @@
       </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="about.html">About</a></li>
-        <li><a href="class-descriptions.html">Classes</a></li>
+        <li><a href="class-descriptions.html">Offerings</a></li>
         <li><a href="schedule.html">Schedule</a></li>
         <li><a href="https://tenbreaths.eo.page/newsletter" target="_blank" rel="noopener">Newsletter</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -59,6 +59,40 @@
     <section class="band band-alabaster">
       <div class="doc-content reveal">
         <h2>In-Person Workshops in Frederick, MD</h2>
+
+        <div class="doc-card" id="studio-location">
+          <h3>Location &amp; Parking</h3>
+          <p>
+            <strong>Area:</strong> North Frederick, Maryland &mdash; just off Route 15. Free street and visitor parking is available nearby.
+          </p>
+          <p>
+            To protect privacy from automated scrapers, I share the exact street address behind the button below and in your StudioBooking confirmation email.
+          </p>
+
+          <button
+            type="button"
+            class="btn"
+            id="revealAddressBtn"
+            aria-expanded="false"
+            aria-controls="revealedAddress"
+          >
+            Show exact street address &amp; map links
+          </button>
+
+          <div
+            id="revealedAddress"
+            aria-live="polite"
+            hidden
+            style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--mist-blue);"
+          >
+            <p id="addressText" style="font-weight: 500; margin-bottom: 0.5rem;"></p>
+            <p style="margin: 0; font-size: 0.95rem;">
+              <a id="appleMapsLink" target="_blank" rel="noopener">Open in Apple Maps</a>
+              &middot;
+              <a id="googleMapsLink" target="_blank" rel="noopener">Open in Google Maps</a>
+            </p>
+          </div>
+        </div>
 
         <div class="doc-card">
           <h3>Location &amp; Arrival Timing</h3>
@@ -118,7 +152,7 @@
     <div class="footer-container">
       <div>
         <h3 class="footer-studio-title">Ten Breaths <span class="footer-studio-sub">Studio</span></h3>
-        <p>Restorative yoga workshops in Frederick, Maryland and live online.</p>
+        <p>by Sylvia Carignan. Stress relief, breathwork and restorative yoga workshops in Frederick, Maryland and live online.</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -185,6 +219,33 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('revealAddressBtn');
+      const panel = document.getElementById('revealedAddress');
+      const addressEl = document.getElementById('addressText');
+      const appleLink = document.getElementById('appleMapsLink');
+      const googleLink = document.getElementById('googleMapsLink');
+
+      if (!btn || !panel) return;
+
+      btn.addEventListener('click', function () {
+        const parts = ['200 Timber', 'View Court', 'Frederick', 'MD'];
+        const fullAddress = parts[0] + ' ' + parts[1] + ', ' + parts[2] + ', ' + parts[3];
+        const encoded = encodeURIComponent(fullAddress);
+
+        addressEl.textContent = fullAddress;
+        appleLink.href = 'https://maps.apple.com/?q=' + encoded;
+        googleLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encoded;
+
+        panel.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Street address shown below';
+        btn.disabled = true;
+      });
+    })();
   </script>
 
 </body>
