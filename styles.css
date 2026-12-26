@@ -180,13 +180,19 @@ h2[id] {
 /* Buttons (WCAG AA Contrast with White Text) */
 .btn {
   display: inline-block;
+  appearance: none;
+  -webkit-appearance: none;
   background-color: var(--goldenrod-dark);
   color: var(--white);
+  border: 0;
+  font-family: Roboto, Arial, sans-serif;
+  cursor: pointer;
   text-decoration: none;
   padding: 0.75rem 1.35rem;
   border-radius: 6px;
   font-size: 0.95rem;
   font-weight: 500;
+  line-height: 1.2;
   min-height: 44px;
   transition: background-color 0.2s ease;
 }
@@ -274,7 +280,7 @@ h2[id] {
 .parallax-content {
   position: relative;
   z-index: 1;
-  max-width: 760px;
+  max-width: 920px;
   margin: 0 auto;
   text-align: center;
 }
@@ -295,18 +301,18 @@ h2[id] {
   font-weight: 500;
   text-transform: uppercase;
   color: var(--canvas);
-  font-size: clamp(1.9rem, 4.6vw, 3rem);
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 4.2vw, 2.75rem);
+  line-height: 1.25;
   margin-bottom: 1.25rem;
   letter-spacing: 0.14em;
 }
 
-.parallax-content h1.hero-studio-title .hero-studio-sub {
+.parallax-content h1.hero-studio-title .hero-studio-lead {
   display: block;
   font-size: 0.52em;
   font-weight: 400;
-  letter-spacing: 0.32em;
-  margin-top: 0.35rem;
+  letter-spacing: 0.28em;
+  margin-bottom: 0.35rem;
 }
 
 .parallax-content h2 {
@@ -463,6 +469,13 @@ iframe {
   background: var(--white);
   border-radius: 6px;
   box-shadow: 0 4px 16px rgba(35, 48, 54, 0.08);
+}
+
+/* Compact height for Donation-Based Classes calendar embed (~2/3 height) */
+#classes iframe {
+  height: 50vh;
+  min-height: 373px;
+  max-height: 600px;
 }
 
 /* Native HTML <details>/<summary> FAQ Accordions */
@@ -987,6 +1000,24 @@ iframe {
     object-fit: cover;
     object-position: center;
   }
+
+  /* Keep the meditation portrait & headshot square on mobile so the full figure stays framed */
+  .feature-image-frame img[src*="practitioner-meditation-portrait"],
+  .feature-image-frame img[src*="sylvia-headshot"] {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    object-position: top center;
+  }
+
+  .feature-image-frame:has(img[src*="sylvia-headshot"]) {
+    max-width: 260px;
+  }
+
+  /* Keep pose-reclined-bolster at full natural height on mobile and desktop */
+  .doc-content figure img[src*="pose-reclined-bolster"] {
+    max-height: none;
+    height: auto;
+  }
 }
 
 /* Option 1: Minimalist Content Page Header (No Image) */
@@ -1077,7 +1108,8 @@ iframe {
   border-bottom: 1px solid var(--mist-blue);
 }
 
-.doc-content h2:first-child {
+.doc-content h2:first-child,
+.doc-content .section-eyebrow + h2 {
   margin-top: 0;
 }
 

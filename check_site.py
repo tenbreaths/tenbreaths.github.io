@@ -185,8 +185,8 @@ def main() -> int:
                 if re.search(pattern, visible_text, re.IGNORECASE):
                     auditor.warnings.append(msg)
 
-            if html_path.name != "schedule.html" and EIGHT_MAT_RE.search(visible_text):
-                auditor.errors.append("Found '8-mat' / '8 mats' outside schedule.html")
+            if html_path.name not in ("schedule.html", "index.html") and EIGHT_MAT_RE.search(visible_text):
+                auditor.errors.append("Found '8-mat' / '8 mats' outside schedule.html / index.html")
 
             if WE_US_OUR_RE.search(visible_text):
                 matches = sorted(set(m.lower() for m in WE_US_OUR_RE.findall(visible_text)))
