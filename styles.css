@@ -69,7 +69,8 @@ a {
   color: var(--smoky-blue);
 }
 
-section[id] {
+section[id],
+h2[id] {
   scroll-margin-top: 80px;
 }
 
@@ -166,7 +167,7 @@ section[id] {
 .nav-cta {
   background-color: var(--goldenrod-dark);
   color: var(--white) !important;
-  padding: 0.6rem 1.1rem;
+  padding: 0.65rem 1.25rem;
   border-radius: 6px;
   font-weight: 500;
   text-decoration: none !important;
@@ -251,7 +252,7 @@ section[id] {
 
 .parallax-hero {
   min-height: 76vh;
-  background-image: url('images/hero-resting-bolster.webp');
+  background-image: url('images/studio-setup.webp');
 }
 
 .parallax-divider {
@@ -942,7 +943,9 @@ iframe {
     width: 100%;
   }
 
-  .nav-cta {
+  .nav-links a.nav-cta {
+    display: inline-block;
+    padding: 0.75rem 1.35rem;
     width: 100%;
     text-align: center;
   }
@@ -973,6 +976,16 @@ iframe {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+
+  /* Keep content & portrait images compact on mobile */
+  .feature-image-frame img,
+  .doc-content figure img,
+  .editorial-card img {
+    max-height: 220px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }
 
@@ -1014,18 +1027,12 @@ iframe {
 
 .page-hero--editorial p.page-hero-lead {
   max-width: 62ch;
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: clamp(1rem, 1.8vw, 1.12rem);
   line-height: 1.65;
   color: var(--charcoal);
 }
 
-.page-hero-meta {
-  font-size: 0.88rem;
-  color: var(--smoky-blue);
-  letter-spacing: 0.02em;
-  margin: 0;
-}
 
 /* Body text inset: ~75% of page width on desktop, full width on mobile */
 .doc-content {
@@ -1056,8 +1063,7 @@ iframe {
     color: var(--dm-heading);
   }
 
-  .page-hero--editorial p.page-hero-lead,
-  .page-hero-meta {
+  .page-hero--editorial p.page-hero-lead {
     color: var(--dm-muted);
   }
 }
@@ -1077,16 +1083,27 @@ iframe {
 
 .doc-content h3 {
   font-size: 1.15rem;
-  margin-top: 1.75rem;
+  margin-top: 2.25rem;
   margin-bottom: 0.5rem;
 }
 
+.doc-card {
+  margin-bottom: 2.25rem;
+}
+
 .doc-card h3:first-child {
-  margin-top: 0;
+  margin-top: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
   .doc-content h2 {
     border-bottom-color: var(--dm-border);
   }
+}
+
+/* Back-to-Home Navigation Link */
+.back-link {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
 }
