@@ -165,8 +165,8 @@ h2[id] {
 }
 
 .nav-cta {
-  background-color: var(--goldenrod-dark);
-  color: var(--white) !important;
+  background-color: var(--goldenrod);
+  color: var(--charcoal) !important;
   padding: 0.65rem 1.25rem;
   border-radius: 6px;
   font-weight: 500;
@@ -174,16 +174,17 @@ h2[id] {
 }
 
 .nav-cta:hover {
-  background-color: var(--charcoal);
+  background-color: var(--honey-gold);
+  color: var(--charcoal) !important;
 }
 
-/* Buttons (WCAG AA Contrast with White Text) */
+/* Buttons (WCAG AA Contrast with Deep Slate Charcoal Text on Warm Goldenrod) */
 .btn {
   display: inline-block;
   appearance: none;
   -webkit-appearance: none;
-  background-color: var(--goldenrod-dark);
-  color: var(--white);
+  background-color: var(--goldenrod);
+  color: var(--charcoal);
   border: 0;
   font-family: Roboto, Arial, sans-serif;
   cursor: pointer;
@@ -198,7 +199,8 @@ h2[id] {
 }
 
 .btn:hover {
-  background-color: var(--charcoal);
+  background-color: var(--honey-gold);
+  color: var(--charcoal);
 }
 
 .btn-outline {
@@ -595,7 +597,7 @@ iframe {
 
 .footer p {
   font-size: 0.9rem;
-  color: var(--fog);
+  color: var(--canvas);
   margin: 0;
 }
 
@@ -610,7 +612,7 @@ iframe {
 }
 
 .footer-links a {
-  color: var(--fog);
+  color: var(--canvas);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-size: 0.9rem;
@@ -626,7 +628,7 @@ iframe {
   padding-top: 1rem;
   border-top: 1px solid var(--slate-blue);
   font-size: 0.85rem;
-  color: var(--fog);
+  color: var(--canvas);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
