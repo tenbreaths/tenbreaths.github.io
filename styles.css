@@ -251,7 +251,7 @@ section[id] {
 
 .parallax-hero {
   min-height: 76vh;
-  background-image: url('images/hero-resting-bolster.webp');
+  background-image: url('images/studio-setup.webp');
 }
 
 .parallax-divider {
@@ -1014,18 +1014,12 @@ iframe {
 
 .page-hero--editorial p.page-hero-lead {
   max-width: 62ch;
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: clamp(1rem, 1.8vw, 1.12rem);
   line-height: 1.65;
   color: var(--charcoal);
 }
 
-.page-hero-meta {
-  font-size: 0.88rem;
-  color: var(--smoky-blue);
-  letter-spacing: 0.02em;
-  margin: 0;
-}
 
 /* Body text inset: ~75% of page width on desktop, full width on mobile */
 .doc-content {
@@ -1056,8 +1050,7 @@ iframe {
     color: var(--dm-heading);
   }
 
-  .page-hero--editorial p.page-hero-lead,
-  .page-hero-meta {
+  .page-hero--editorial p.page-hero-lead {
     color: var(--dm-muted);
   }
 }
