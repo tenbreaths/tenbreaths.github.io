@@ -180,7 +180,9 @@ h2[id] {
 
 /* Buttons (WCAG AA Contrast with Deep Slate Charcoal Text on Warm Goldenrod) */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   appearance: none;
   -webkit-appearance: none;
   background-color: var(--goldenrod);
@@ -204,7 +206,9 @@ h2[id] {
 }
 
 .btn-outline {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--canvas);
   color: var(--canvas);
   text-decoration: none;
@@ -212,6 +216,7 @@ h2[id] {
   border-radius: 6px;
   font-size: 0.95rem;
   font-weight: 500;
+  line-height: 1.2;
   min-height: 44px;
 }
 
