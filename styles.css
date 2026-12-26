@@ -69,7 +69,8 @@ a {
   color: var(--smoky-blue);
 }
 
-section[id] {
+section[id],
+h2[id] {
   scroll-margin-top: 80px;
 }
 
