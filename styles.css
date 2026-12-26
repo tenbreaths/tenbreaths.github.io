@@ -1100,3 +1100,10 @@ iframe {
     border-bottom-color: var(--dm-border);
   }
 }
+
+/* Back-to-Home Navigation Link */
+.back-link {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+}
